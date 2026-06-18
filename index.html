@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basha Tours & Travels</title>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --deep: #0D1B2A;
+      --midnight: #162032;
+      --card: #1A2A3E;
+      --text: #F0EAD6;
+      --muted: #FFFFFF;
+      --accent: #FF6B35;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--deep);
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(201,168,76,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 100%, rgba(255,107,53,0.08) 0%, transparent 55%),
+        var(--deep);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      min-height: 100vh;
+      background: var(--midnight);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 0 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top decorative strip */
+    .top-strip {
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--accent), var(--gold));
+      background-size: 200% 100%;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Hero Section */
+    .hero {
+      width: 100%;
+      padding: 40px 28px 32px;
+      text-align: center;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.35);
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      background: rgba(201,168,76,0.07);
+    }
+
+    .brand-name {
+      font-family: 'Abril Fatface', cursive;
+      font-size: clamp(28px, 8vw, 38px);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .brand-name span {
+      color: var(--gold);
+    }
+
+    .tagline {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 8px;
+    }
+
+    /* Divider */
+    .divider {
+      width: calc(100% - 56px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4), transparent);
+      margin: 0 28px 32px;
+    }
+
+    /* Contact Section */
+    .section {
+      width: 100%;
+      padding: 0 28px;
+      margin-bottom: 24px;
+    }
+
+    .section-label {
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .contact-block {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.2s;
+      position: relative;
+    }
+
+    .contact-row:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 18px; right: 18px;
+      height: 1px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .contact-row:active { background: rgba(201,168,76,0.08); }
+
+    .contact-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.3);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 16px;
+      filter: grayscale(1) brightness(10);
+    }
+
+    .contact-info { flex: 1; }
+    .contact-label { font-size: 10px; color: var(--muted); font-weight: 500; margin-bottom: 2px; letter-spacing: 0.05em; }
+    .contact-value { font-size: 15px; font-weight: 600; color: var(--text); letter-spacing: 0.02em; }
+
+    .contact-arrow { color: var(--muted); font-size: 12px; }
+
+    /* Pricing Section */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .price-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 20px 16px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .price-card.highlight {
+      background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
+      border-color: rgba(201,168,76,0.3);
+    }
+
+    .price-card.highlight::before {
+      content: 'BEST VALUE';
+      position: absolute;
+      top: 10px; right: -18px;
+      background: var(--gold);
+      color: var(--deep);
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 3px 24px;
+      transform: rotate(35deg);
+    }
+
+    .price-duration {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .price-seats {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-weight: 400;
+    }
+
+    .price-amount {
+      font-family: 'Abril Fatface', cursive;
+      font-size: 30px;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .price-amount sup {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      vertical-align: top;
+      margin-top: 4px;
+      color: var(--gold);
+    }
+
+    .price-only {
+      font-size: 9px;
+      color: var(--muted);
+      margin-top: 4px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Owner */
+    .owner-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+    }
+
+    .owner-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Abril Fatface', cursive;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--deep);
+      flex-shrink: 0;
+    }
+
+    .owner-name { font-size: 15px; font-weight: 600; color: var(--text); }
+    .owner-role { font-size: 11px; color: var(--muted); margin-top: 2px; letter-spacing: 0.05em; }
+
+    /* CTA */
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: calc(100% - 56px);
+      margin: 8px 28px 0;
+      padding: 17px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border: none;
+      border-radius: 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--deep);
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(201,168,76,0.25);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px rgba(201,168,76,0.2);
+    }
+
+    .bottom-note {
+      text-align: center;
+      font-size: 10px;
+      color: var(--muted);
+      padding: 20px 28px 0;
+      letter-spacing: 0.05em;
+    }
+
+    /* Road decoration */
+    .road-art {
+      width: 100%;
+      padding: 28px 28px 0;
+      opacity: 0.25;
+      text-align: center;
+      font-size: 28px;
+      letter-spacing: 0.3em;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="top-strip"></div>
+
+  <div class="hero">
+    <div class="badge">✦ Trusted Car Rentals ✦</div>
+    <div class="brand-name">Basha<br/><span>Tours & Travels</span></div>
+    <div class="tagline">Your Journey, Our Comfort</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Owner -->
+  <div class="section">
+    <div class="section-label">Your Host</div>
+    <div class="owner-row">
+      <div class="owner-avatar">B</div>
+      <div>
+        <div class="owner-name">Basha SK</div>
+        <div class="owner-role">Owner &amp; Driver</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="section">
+    <div class="section-label">Call / WhatsApp</div>
+    <div class="contact-block">
+      <a class="contact-row" href="tel:9059046251">
+        <div class="contact-icon">📞</div>
+        <div class="contact-info">
+          <div class="contact-label">Primary</div>
+          <div class="contact-value">90590 46251</div>
+        </div>
+        <div class="contact-arrow">›</div>
+      </a>
+      <a class="contact-row" href="tel:9505086251">
+        <div class="contact-icon">📞</div>
+        <div class="contact-info">
+          <div class="contact-label">Alternate</div>
+          <div class="contact-value">95050 86251</div>
+        </div>
+        <div class="contact-arrow">›</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Pricing -->
+  <div class="section">
+    <div class="section-label">Rental Packages — 5 Seater</div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-duration">12 Hours</div>
+        <div class="price-seats">5 Seater</div>
+        <div class="price-amount"><sup>₹</sup>1299</div>
+        <div class="price-only">Only</div>
+      </div>
+      <div class="price-card highlight">
+        <div class="price-duration">24 Hours</div>
+        <div class="price-seats">5 Seater</div>
+        <div class="price-amount"><sup>₹</sup>2199</div>
+        <div class="price-only">Only</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <a class="cta-btn" href="tel:+919059046251">
+    📞 &nbsp;Book Now — Call Us
+  </a>
+
+  <div class="bottom-note">Available 24×7 &nbsp;·&nbsp; Safe &amp; Comfortable &nbsp;·&nbsp; CNG + Petrol Vehicle</div>
+
+  <div class="road-art">🚗 · · · · · · · · ·</div>
+</div>
+</body>
+</html>
